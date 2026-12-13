@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#7c2949" />
+  <title>MilanMitra — Find your forever</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <header class="topbar">
+    <a class="brand" href="#home" aria-label="MilanMitra home"><span class="brand-mark">♥</span><span>Milan<span class="brand-light">Mitra</span></span></a>
+    <button class="menu-toggle" id="menuToggle" aria-label="Toggle navigation">☰</button>
+    <nav id="mainNav">
+      <a href="#home" class="nav-link active">Home</a>
+      <a href="#discover" class="nav-link">Discover</a>
+      <a href="#matches" class="nav-link">My matches <span class="nav-count" id="interestCount">0</span></a>
+      <a href="#messages" class="nav-link">Messages</a>
+    </nav>
+    <div class="top-actions">
+      <button class="text-button" id="openLogin">Log in</button>
+      <button class="button button-small" id="openSignup">Create account</button>
+      <button class="avatar-button" id="profileShortcut" title="My profile">A</button>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero" id="home">
+      <div class="hero-copy">
+        <div class="eyebrow"><span class="eyebrow-line"></span> A more meaningful way to meet</div>
+        <h1>Where two hearts<br><em>find their forever.</em></h1>
+        <p class="hero-text">Meet people who share your values, celebrate your story, and are ready for a beautiful future together.</p>
+        <div class="hero-actions">
+          <button class="button" id="heroJoin">Find your match <span>↗</span></button>
+          <a class="watch-link" href="#how"><span class="play-icon">▶</span> How it works</a>
+        </div>
+        <div class="hero-proof">
+          <div class="mini-avatars"><span>R</span><span>P</span><span>S</span><span>+</span></div>
+          <div><strong>Thousands of stories</strong><small>begin with a simple hello</small></div>
+        </div>
+      </div>
+      <div class="hero-visual">
+        <div class="hero-image-wrap"><img src="https://images.unsplash.com/photo-1531123897727-8f129e1688ce?w=1000&q=90" alt="Professional portrait of a woman" /></div>
+        <div class="floating-note note-top"><span class="note-icon">✦</span><div><strong>Made for meaningful</strong><small>connections</small></div></div>
+        <div class="floating-note note-bottom"><div class="heart-bubble">♥</div><div><strong>It's a match!</strong><small>Something beautiful starts here</small></div></div>
+        <div class="hero-stamp">YOUR<br>STORY<br><b>STARTS</b><br>HERE</div>
+      </div>
+      <div class="hero-bottom-line"><span>01 / 03</span><span class="line"></span><span>Thoughtful matches. Real connections.</span></div>
+    </section>
+
+    <section class="quick-search section-shell" aria-label="Quick profile search">
+      <div class="search-heading"><span class="section-kicker">START YOUR JOURNEY</span><h2>Someone wonderful is out there.</h2></div>
+      <form id="quickSearch" class="search-grid">
+        <label>I'm looking for<select id="quickGender"><option value="Woman">A bride</option><option value="Man">A groom</option><option value="Any">Anyone</option></select></label>
+        <label>Age range<select id="quickAge"><option value="21-30">21 – 30 years</option><option value="25-35">25 – 35 years</option><option value="28-40">28 – 40 years</option><option value="18-45">18 – 45 years</option></select></label>
+        <label>Location<input id="quickLocation" placeholder="e.g. Bhopal" /></label>
+        <button class="button search-submit" type="submit">Explore profiles <span>→</span></button>
+      </form>
+    </section>
+
+    <section class="section-shell discover-section" id="discover">
+      <div class="section-heading">
+        <div><span class="section-kicker">CURATED FOR YOU</span><h2>Meet your kind of person.</h2><p>Thoughtful profiles, shared values, and the possibility of something real.</p></div>
+        <a class="view-all" href="#discover">Explore all profiles <span>→</span></a>
+      </div>
+      <div class="filter-row">
+        <div class="filter-chips">
+          <button class="chip active" data-filter="All">All profiles</button>
+          <button class="chip" data-filter="Recently joined">Recently joined</button>
+          <button class="chip" data-filter="Verified">Verified</button>
+          <button class="chip" data-filter="Nearby">Near me</button>
+        </div>
+        <button class="filter-button" id="advancedToggle">⚙ Filters</button>
+      </div>
+      <div class="advanced-filters hidden" id="advancedFilters">
+        <label>Min age<input type="number" id="minAge" min="18" max="70" value="18"></label>
+        <label>Max age<input type="number" id="maxAge" min="18" max="70" value="40"></label>
+        <label>City<input id="filterCity" placeholder="Any city"></label>
+        <label>Profession<input id="filterProfession" placeholder="Any profession"></label>
+        <button class="button button-small" id="applyFilters">Apply filters</button>
+      </div>
+      <div class="profile-grid" id="profileGrid"></div>
+      <div class="empty-state hidden" id="emptyState"><span>♡</span><h3>No profiles found</h3><p>Try changing your filters to discover more people.</p></div>
+    </section>
+
+    <section class="story-band" id="how">
+      <div class="story-inner">
+        <div class="story-image"><div class="story-image-card"><span class="story-spark">✦</span><span class="story-quote">“The best things<br>happen when you<br>meet with intention.”</span><small>THE MILANMITRA PROMISE</small></div></div>
+        <div class="story-copy"><span class="section-kicker">MORE THAN A MATCH</span><h2>Because your story<br>deserves <em>care.</em></h2><p>Finding a life partner is one of life's most meaningful journeys. We make it feel a little more personal, a little more thoughtful, and a lot more joyful.</p>
+          <div class="value-list"><div><span>01</span><div><strong>Profiles with purpose</strong><small>Share the details that make you, you.</small></div></div><div><span>02</span><div><strong>Connections that matter</strong><small>Discover people beyond the photographs.</small></div></div><div><span>03</span><div><strong>Your pace, your choice</strong><small>You decide who gets to know your story.</small></div></div></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section-shell lower-section" id="matches">
+      <div class="section-heading"><div><span class="section-kicker">YOUR CONNECTIONS</span><h2>Interest requests</h2><p>Keep track of the people you'd like to know better.</p></div></div>
+      <div class="request-list" id="requestList"><div class="empty-inline">No interest requests yet. Send an interest to someone you like.</div></div>
+    </section>
+
+    <section class="section-shell messages-section" id="messages">
+      <div class="section-heading"><div><span class="section-kicker">SAY HELLO</span><h2>Your conversations</h2><p>A thoughtful first message can be the beginning of something lovely.</p></div></div>
+      <div class="chat-layout">
+        <aside class="chat-sidebar"><div class="chat-sidebar-title">Messages <span id="chatCount">0</span></div><div id="chatContacts" class="chat-contacts"><p class="empty-inline">Your conversations will appear here.</p></div></aside>
+        <div class="chat-panel"><div class="chat-empty" id="chatEmpty"><span>♡</span><strong>Your next chapter could start with hello.</strong><small>Select a conversation to begin.</small></div><div class="chat-active hidden" id="chatActive"><div class="chat-head" id="chatHead"></div><div class="chat-body" id="chatBody"></div><form id="chatForm" class="chat-compose"><input id="chatInput" placeholder="Write a kind message..." autocomplete="off"><button class="button" type="submit">Send ↑</button></form></div></div>
+      </div>
+    </section>
+
+    <section class="admin-section section-shell" id="admin">
+      <div class="admin-heading"><div><span class="section-kicker">SITE MANAGEMENT</span><h2>Admin dashboard</h2><p>A simple local demo dashboard for managing the sample directory.</p></div><span class="demo-tag">DEMO VIEW</span></div>
+      <div class="admin-stats"><div><small>Total profiles</small><strong id="statProfiles">0</strong></div><div><small>Interest requests</small><strong id="statRequests">0</strong></div><div><small>Conversations</small><strong id="statChats">0</strong></div><div><small>Verified profiles</small><strong id="statVerified">0</strong></div></div>
+      <div class="admin-table-wrap"><table><thead><tr><th>Member</th><th>Location</th><th>Profession</th><th>Status</th><th>Action</th></tr></thead><tbody id="adminTable"></tbody></table></div>
+    </section>
+  </main>
+
+  <footer><a class="brand footer-brand" href="#home"><span class="brand-mark">♥</span><span>Milan<span class="brand-light">Mitra</span></span></a><p>Made with care for stories that last a lifetime.</p><span>© 2026 MilanMitra. Demo experience.</span></footer>
+
+  <div class="modal-backdrop hidden" id="modalBackdrop">
+    <div class="modal" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+      <button class="modal-close" id="closeModal" aria-label="Close">×</button>
+      <div class="modal-kicker">YOUR STORY, YOUR WAY</div><h2 id="modalTitle">Create your profile</h2><p class="modal-subtitle" id="modalSubtitle">A few details help us introduce you to the right people.</p>
+      <form id="profileForm" class="profile-form">
+        <div class="form-two"><label>Your name<input name="name" required placeholder="Full name"></label><label>I'm a<select name="gender"><option>Woman</option><option>Man</option><option>Other</option></select></label></div>
+        <div class="form-two"><label>Age<input name="age" type="number" min="18" max="80" required placeholder="Age"></label><label>City<input name="city" required placeholder="Your city"></label></div>
+        <div class="form-two"><label>Profession<input name="profession" required placeholder="e.g. Software engineer"></label><label>Education<input name="education" placeholder="e.g. B.Tech"></label></div>
+        <label>About you<textarea name="about" rows="3" placeholder="Tell people a little about yourself..."></textarea></label>
+        <button class="button button-full" type="submit">Save my profile <span>→</span></button>
+        <small class="form-note">Demo only: details are saved in this browser using local storage.</small>
+      </form>
+    </div>
+  </div>
+  <div class="toast" id="toast" role="status"></div>
+  <script src="app.js"></script>
+</body>
+</html>
